@@ -1,0 +1,19 @@
+# STARLIGHT SURVEY
+[![make.fun · best-space-exploration-game-20261204-1200](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/zelucian/best-space-exploration-game-20261204-1200/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200/leaderboard)
+[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/zelucian/best-space-exploration-game-20261204-1200/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+
+Pilot the survey ship **SS Meridian** across a single star sector (3400×2200, viewed through a 1280×720 canvas) and chart everything in it before the mission clock runs out. You have **8 minutes of ship time**, **100 fuel** and **100 hull**, and three things compete for all of them: thrusting burns fuel continuously, scanning (range 260, 1 fuel) reveals what is near you, and surveying a planet means holding close and slow for 2.5 seconds (3 fuel) to log its data, mineral and bio yields. The sector holds **7 planets** — Virelle the verdant world, Kharos the forge world, Thessaly the ocean world, Morvain the ruined world, Ilyria the ice world, Solmar the dune world and the gas giant Nyx Prime — and **12 drifting anomalies** (a derelict probe, a whisper signal, a frozen relic, a ghost transmission, and eight more) that you collect by flying to them. Fuel is not the end of the run: dock at Haven Station or the tankers K-9 and K-4 to refuel, but mind the 16 asteroids in the belt between you and them — collisions cost hull. Survey all seven worlds and recover as many anomalies as you can before time, fuel or hull gives out. The game is fully deterministic: a seeded generator builds the same sector from the same seed, every run. It is plain static files — no libraries, no build step, no network requests — and plays offline in a desktop browser.
+
+Entry for the [make.fun bounty](https://make.fun/bounty/best-space-exploration-game-20261204-1200).
+
+## Files
+
+| Path | What it is |
+| --- | --- |
+| `main.ts` | The hand-in program (Node 22, standard library only). Copies `game/` and `screenshots/` to the output directory and writes `dossier.json` — the summary the judge reads — with the vendored make.fun library, enforcing the scorer's caps (screenshot count/size, game file count/bytes) and reporting every refusal if the entry is over one. Run locally with `MAKEFUN_OUTPUT_DIR=out node main.ts`. |
+| `game/` | The game itself: plain static files a desktop browser loads offline. `index.html` is the page; `game/src/` holds the ES modules — `config.js` (all fiction and tuning: the 7 planets, 12 anomaly names, fuel/time/hull numbers), `world.js` (the simulation: ship, scanning, surveying, refuelling, win/lose), `random.js` (the seeded generator that makes every run deterministic), `render.js` and `hud.js` (canvas drawing and the instrument readouts), `input.js`, `audio.js` (synthesised sound) and `shots.js`/`main.js` (the shell, frame loop and staged screenshot scenes). |
+| `serve.ts` | A tiny static server for local playtesting only: serves `game/` (and `screenshots/` beside it) at http://localhost:8080. Run with `node serve.ts`, then open that address in desktop Chrome. |
+| `screenshots/` | Four real 1280×720 JPEG captures of the game, staged deterministically from the game itself: `1-start.jpg` (title), `2-play.jpg` (flight), `3-scan.jpg` (scanning a world), `4-end.jpg` (the end screen). The first by name is the cover. |
+| `vendor/` | `vendor/makefun-game.ts` — make.fun's vendored game library (Node standard library only): `buildDossier` and the dossier caps the scorer runs byte-for-byte on this entry. |
+| `LICENSE` | MIT License. |
